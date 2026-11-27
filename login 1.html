@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login & Sign Up Form</title>
+
+    <style>
+
+        /* CSS Reset */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8edef;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background Circles */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: #e8edef;
+            box-shadow:
+                10px 10px 20px #c5cbce,
+                -10px -10px 20px #ffffff;
+            z-index: -1;
+        }
+
+        .circle1 {
+            width: 130px;
+            height: 130px;
+            top: 12%;
+            left: 10%;
+        }
+
+        .circle2 {
+            width: 90px;
+            height: 90px;
+            bottom: 12%;
+            right: 12%;
+        }
+
+        .circle3 {
+            width: 45px;
+            height: 45px;
+            top: 30%;
+            right: 18%;
+        }
+
+        /* Login Container */
+
+        .login-container {
+            width: 380px;
+            padding: 40px 35px;
+            border-radius: 25px;
+            background: #e8edef;
+            text-align: center;
+
+            box-shadow:
+                15px 15px 30px #c5cbce,
+                -15px -15px 30px #ffffff;
+        }
+
+        /* Lock Icon */
+
+        .lock-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+
+            box-shadow:
+                6px 6px 12px #c5cbce,
+                -6px -6px 12px #ffffff;
+
+            font-size: 25px;
+        }
+
+        /* Heading */
+
+        h2 {
+            color: #303b42;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #929b9f;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        /* Input Fields */
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: #e8edef;
+            font-size: 13px;
+            color: #333;
+
+            box-shadow:
+                inset 5px 5px 10px #cbd1d3,
+                inset -5px -5px 10px #ffffff;
+        }
+
+        .input-group input:focus {
+            box-shadow:
+                inset 3px 3px 6px #c5cbce,
+                inset -3px -3px 6px #ffffff,
+                0 0 0 2px #b7ddf5;
+        }
+
+        /* Options */
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            margin: 20px 0;
+            color: #727d83;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .remember input {
+            accent-color: #0088e8;
+        }
+
+        .options a {
+            color: #168bd2;
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            text-decoration: underline;
+        }
+
+        /* Login Button */
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #16c5f5,
+                #0088e8
+            );
+
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+
+            box-shadow:
+                4px 4px 10px #b9c5c9,
+                -3px -3px 8px #ffffff;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px #aebdc3;
+        }
+
+        /* Sign Up */
+
+        .signup {
+            margin-top: 28px;
+            font-size: 12px;
+            color: #929b9f;
+        }
+
+        .signup a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 38px;
+            height: 38px;
+            margin: 12px auto 0;
+
+            border-radius: 50%;
+            background: #e8edef;
+            color: #168bd2;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+
+            box-shadow:
+                5px 5px 10px #c5cbce,
+                -5px -5px 10px #ffffff;
+        }
+
+        .signup a:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 450px) {
+
+            .login-container {
+                width: 90%;
+                padding: 35px 22px;
+            }
+
+            .circle1 {
+                width: 80px;
+                height: 80px;
+            }
+
+            .circle2 {
+                width: 60px;
+                height: 60px;
+            }
+
+            .circle3 {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background Circles -->
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+    <!-- Login Form -->
+
+    <div class="login-container">
+
+        <div class="lock-icon">
+            🔒
+        </div>
+
+        <h2>Welcome</h2>
+
+        <p class="subtitle">
+            Login to continue your journey
+        </p>
+
+        <form action="#" method="post">
+
+            <div class="input-group">
+
+                <input
+                    type="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <input
+                    type="password"
+                    placeholder="Password"
+                    required
+                >
+
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+
+                    <input type="checkbox">
+
+                    Remember me
+
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="signup">
+
+            <p>Don't have an account?</p>
+
+            <a href="#">+</a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
