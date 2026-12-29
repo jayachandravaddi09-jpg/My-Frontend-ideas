@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let products = [1000, 450, 240, 550, 100, 499, 1000]
+let filteredProducts = products.filter((product) => {
+    return product > 200;
+});
+
+console.log("Filtered Products:", filteredProducts);
+let gstProducts = products.map((product) => {
+    return product + (product * 18 / 100);
+});
+
+console.log("Products With GST:", gstProducts);
+let totalPrice = gstProducts.reduce((total, product) => {
+    return total + product;
+})
+console.log("Total Price:", totalPrice);
+    </script>
+</body>
+</html>
